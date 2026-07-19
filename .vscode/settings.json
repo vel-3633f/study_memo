@@ -10,6 +10,25 @@
   "editor.inlineSuggest.enabled": false,
   "editor.acceptSuggestionOnEnter": "off",
   "editor.tabCompletion": "off",
-  "cursor.cpp.disabledLanguages": ["javascript"],
-  "cursor.general.disableHint": true
+  "editor.suggest.showKeywords": false,
+  "editor.suggest.showSnippets": false,
+  "editor.suggest.showWords": false,
+  "editor.hover.enabled": false,
+  "[javascript]": {
+    "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
+    "editor.inlineSuggest.enabled": false
+  },
+  "[typescript]": {
+    "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
+    "editor.inlineSuggest.enabled": false
+  },
+  "typescript.suggest.enabled": false,
+  "javascript.suggest.enabled": false,
+  "cursor.cpp.disabledLanguages": ["javascript", "typescript"],
+  "cursor.general.disableHint": true,
+  "cursor.general.enableAutocomplete": false,
+  "cursor.chat.enablePreviewCompletion": false,
+  "github.copilot.enable": {
+    "*": false
+  }
 }
