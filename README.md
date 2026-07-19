@@ -28,4 +28,5 @@
 ## トピック一覧
 
 - `typescript/class` - クラス化（一区切り）
+- `typescript/class-final` - クラス最終試験（在庫管理システム、ゼロから設計）（進行中）
 - `typescript/zod` - Zod（バリデーション）（進行中）
