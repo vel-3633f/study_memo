@@ -24,9 +24,15 @@ privateフィールド、getter/setter、static）を、ヒントなしで自分
 ### 2. `PerishableProduct` クラス（`Product` を継承）
 
 - 追加で `expiryDays`（賞味期限までの日数: number）を持つ
-- `sell(quantity: number)` をオーバーライドする
-  - 親クラスの在庫チェック・在庫減少の処理はそのまま活かしつつ、
-  - 売れた場合は追加で `"（賞味期限まで残り◯日）"` という警告をコンソールに出す（`expiryDays` が7以下の場合のみ）
+- `sell(quantity: number)` をオーバーライドする。戻り値は親と同じく `boolean`
+  - 中身を丸ごと書き直すのではなく、`super.sell(quantity)` を呼び出して親の在庫チェック・在庫減少の処理をそのまま使う
+  - `super.sell(quantity)` の戻り値が `true`（＝実際に売れた）だった場合のみ、追加で
+    `"（賞味期限まで残り◯日）"` という文字列をコンソールに出す。ただしこの警告を出すのは `expiryDays` が7以下の場合だけ
+    （8日以上残っている場合は警告を出さない。在庫不足で売れなかった場合＝`false`の場合も何も出さない）
+  - 最終的な `sell()` の戻り値も、`super.sell(quantity)` の結果（`true`/`false`）をそのまま返す
+
+**イメージ（穴埋めではなく、考え方のヒントとして）:**
+`sell()`の中で「まず親のsellを呼ぶ→結果を変数に入れる→resultがtrueかつexpiryDaysが7以下なら警告→最後にresultを返す」という流れになる。
 
 ### 3. 商品数のカウント
 
