@@ -1,0 +1,24 @@
+{
+  "valid": {
+    "productName": "ワイヤレスイヤホン",
+    "rating": 5,
+    "comment": "音質が良くて満足",
+    "email": "taro@example.com",
+    "tags": ["電子機器", "オーディオ"]
+  },
+  "invalidRatingOutOfRange": {
+    "productName": "ワイヤレスイヤホン",
+    "rating": 0,
+    "email": "taro@example.com"
+  },
+  "invalidRatingNotInteger": {
+    "productName": "ワイヤレスイヤホン",
+    "rating": 3.5,
+    "email": "taro@example.com"
+  },
+  "invalidEmail": {
+    "productName": "ワイヤレスイヤホン",
+    "rating": 4,
+    "email": "not-an-email"
+  }
+}
