@@ -14,20 +14,17 @@ class Product {
   }
 
   sell(quantity: number): boolean {
-    if (this.#stock >= quantity) {
-      this.#stock = this.#stock - quantity;
-      return true;
-    } else {
-      return false;
-    }
+    if (this.#stock < quantity) return false;
+    this.#stock -= quantity;
+    return true;
   }
 
-  restock(quantity: number) {
+  restock(quantity: number): void {
     if (quantity > 0) {
-      this.#stock = this.#stock + quantity;
+      this.#stock += quantity;
     }
   }
-  getStockValue() {
+  getStockValue(): number {
     return this.price * this.#stock;
   }
 
